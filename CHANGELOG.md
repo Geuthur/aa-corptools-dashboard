@@ -38,6 +38,9 @@ Section Order:
 - Dropped Python 3.10 (end of life): `requires-python` is now `>=3.11`, classifier and tox environment removed
 - Tests use the shared `AuthTestCase` (and `NoSocketsTestCase`) from `ct_dashboard/tests/__init__.py`, matching the other AA apps; tests no longer access the network
 - Add the fixed ESI package metadata `__esi_compatibility_date__` and `__operations__` (`GetStatus`) to `ct_dashboard/__init__.py`
+- CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
+- CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
+- Requires Python 3.12 or newer
 
 ### Removed
 
