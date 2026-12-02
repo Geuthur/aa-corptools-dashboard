@@ -42,6 +42,7 @@ Section Order:
 - Dropped Python 3.10 (end of life): `requires-python` is now `>=3.11`, classifier and tox environment removed
 - Tests use the shared `AuthTestCase` (and `NoSocketsTestCase`) from `ct_dashboard/tests/__init__.py`, matching the other AA apps; tests no longer access the network
 - Add the fixed ESI package metadata `__esi_compatibility_date__` and `__operations__` (`GetStatus`) to `ct_dashboard/__init__.py`
+- [CHANGE] Tests: the Alliance Auth 6 pre-release in the optional extra `tests-allianceauth-development` is raised to `>=6.0.0a2`
 
 ### Removed
 
