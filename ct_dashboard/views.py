@@ -36,27 +36,27 @@ def dashboard_corptools_check(request):
     if characters:
         for char in unregistered_characters:
             title = _("Character Registration Issue")
-            msg = f"<span class='text-danger'><i class='fas fa-times-circle' data-bs-tooltip='aa-corptools-dashboard' title='{title}'></i></span>"
+            msg = "<span class='text-danger'><i class='fas fa-times-circle' data-bs-tooltip='aa-corptools-dashboard' title='{}'></i></span>"
             chars[char.character.character_id] = {
                 "id": char.character.character_id,
                 "name": char.character.character_name,
                 "issues": _(
                     "Character is not registered in {corptools_app_name}."
                 ).format(corptools_app_name=CORPTOOLS_APP_NAME),
-                "icon": format_html(msg),
+                "icon": format_html(msg, title),
             }
 
     if characters_with_issues:
         for issue in characters_with_issues:
             title = _("Character Update Issue")
-            msg = f"<span class='text-warning'><i class='fas fa-triangle-exclamation' data-bs-tooltip='aa-corptools-dashboard' title='{title}'></i></span>"
+            msg = "<span class='text-warning'><i class='fas fa-triangle-exclamation' data-bs-tooltip='aa-corptools-dashboard' title='{}'></i></span>"
             chars[issue.character.character_id] = {
                 "id": issue.character.character_id,
                 "name": issue.character.character_name,
                 "issues": _(
                     "Please re-register this character, as there was an issue with the last update."
                 ),
-                "icon": format_html(msg),
+                "icon": format_html(msg, title),
             }
 
     context = {
