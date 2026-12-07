@@ -1,94 +1,99 @@
-# Corptools Dashboard Addon module for AllianceAuth.<a name="corptools-dashboard-addon-module-for-allianceauth"></a>
+<div align="center">
 
-![Release](https://img.shields.io/pypi/v/aa-corptools-dashboard?label=release)
-![Licence](https://img.shields.io/github/license/geuthur/aa-corptools-dashboard)
-![Python](https://img.shields.io/pypi/pyversions/aa-corptools-dashboard)
-![Django](https://img.shields.io/pypi/frameworkversions/django/aa-corptools-dashboard.svg?label=django)
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-corptools-dashboard/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-corptools-dashboard/master)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+# 🩺 AA Corptools Dashboard
+
+**Dashboard widget for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth) that shows members which of their characters are missing in Corptools.**
+Members see right on the dashboard when a character is not registered or needs to be re-registered, so no one is forgotten.
+
+[![Release](https://img.shields.io/pypi/v/aa-corptools-dashboard?label=release)](https://pypi.org/project/aa-corptools-dashboard/)
+[![Python](https://img.shields.io/pypi/pyversions/aa-corptools-dashboard)](https://pypi.org/project/aa-corptools-dashboard/)
+[![Django](https://img.shields.io/pypi/frameworkversions/django/aa-corptools-dashboard.svg?label=django)](https://pypi.org/project/aa-corptools-dashboard/)
+[![License](https://img.shields.io/github/license/geuthur/aa-corptools-dashboard)](LICENSE)
+<br>
 [![Checks](https://github.com/Geuthur/aa-corptools-dashboard/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-corptools-dashboard/actions/workflows/autotester.yml)
 [![codecov](https://codecov.io/gh/Geuthur/aa-corptools-dashboard/graph/badge.svg?token=B3BSovXASa)](https://codecov.io/gh/Geuthur/aa-corptools-dashboard)
+[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-corptools-dashboard/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-corptools-dashboard/master)
 [![Translation status](https://weblate.geuthur.de/widget/allianceauth/aa-corptools-dashboard/svg-badge.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
+[Features](#-features) · [Installation](#-installation) · [Permissions](#-permissions) · [Updating](#-updating) · [Translations](#-translations)
 
-Simple Dashboard Corptools Addon to display not registred Chars
+</div>
 
 ______________________________________________________________________
 
-<!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=1 -->
+## ✨ Features
 
-- [Corptools Dashboard Addon module for AllianceAuth.](#corptools-dashboard-addon-module-for-allianceauth)
-  - [Introduce](#introduce)
-  - [Features](#features)
-  - [Installation](#installation)
-    - [Step 1 - Install the Package](#step-1---install-the-package)
-    - [Step 2 - Configure Alliance Auth](#step-2---configure-alliance-auth)
-    - [Step 3 - Migration to AA](#step-3---migration-to-aa)
-  - [Highlights](#highlights)
-  - [Translations](#translations)
-  - [Contributing](#contributing)
+|     | Check              | What you get                                                                                                             |
+| :-: | :----------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| ❌  | **Not registered** | Characters of the user that are not registered in Corptools are listed with name and portrait                            |
+| ⚠️  | **Update issue**   | Registered characters that Corptools reports as inactive (issue with the last update) are listed with a re-register hint |
+| ✅  | **All good**       | A confirmation is shown when every character is registered                                                               |
+| 🔗  | **Direct link**    | A button leads to Corptools to register the missing characters                                                           |
+| 🌍  | **Translations**   | Translated into several languages via Weblate                                                                            |
 
-<!-- mdformat-toc end -->
+The widget is a regular Alliance Auth dashboard item. It uses the app name configured for Corptools (`CORPTOOLS_APP_NAME`, default "Character Audit") in its texts.
 
-## Introduce<a name="introduce"></a>
+## 📦 Installation
 
-Everyone knows the issue that some people not register correctly now the members see on the Dashboard that something is wrong...
+> [!IMPORTANT]
+> **Requirements:** Alliance Auth **5.2** or newer, Python 3.12 to 3.14 and [allianceauth-corptools](https://pypi.org/project/allianceauth-corptools/), which is installed automatically as a dependency.
 
-## Features<a name="features"></a>
+### 1. Install the package
 
-- Show not registred Characters on Dashboard
-- Corp Tools Character Issue Checker
-
-## Installation<a name="installation"></a>
-
-> [!NOTE]
-> AA Corptools Dashboard needs at least Alliance Auth v5
-> Please make sure to update your Alliance Auth before you install this APP
-
-### Step 1 - Install the Package<a name="step-1---install-the-package"></a>
-
-Make sure you're in your virtual environment (venv) of your Alliance Auth then install the pakage.
+Activate the virtual environment of your Alliance Auth, then:
 
 ```shell
 pip install aa-corptools-dashboard
 ```
 
-### Step 2 - Configure Alliance Auth<a name="step-2---configure-alliance-auth"></a>
-
-Configure your Alliance Auth settings (`local.py`) as follows:
+### 2. Add the app to `local.py`
 
 ```python
-INSTALLED_APPS = [
-    # other apps
-    "corptools",  # only if it not already existing
+INSTALLED_APPS += [
+    "corptools",  # skip if already installed
     "ct_dashboard",
-    # other apps?
 ]
 ```
 
-### Step 3 - Migration to AA<a name="step-3---migration-to-aa"></a>
+The app has no models, no scheduled tasks and no static files of its own, so there is nothing to migrate or collect.
 
-Migrate the app and collect static.
+### 3. Restart Alliance Auth
+
+Restart your supervisor services (or containers) so the new app is loaded.
+
+### 4. Give permissions
+
+Give the members who should see the widget the Corptools permission `corptools.view_characteraudit` (see [Permissions](#-permissions)).
+
+## 🔐 Permissions
+
+AA Corptools Dashboard defines no permissions of its own. The widget is only shown to users who have this Corptools permission:
+
+| Permission                      | Who should get it | Grants                                                        |
+| :------------------------------ | :---------------- | :------------------------------------------------------------ |
+| `corptools.view_characteraudit` | All members       | See the character check widget on the Alliance Auth dashboard |
+
+> [!NOTE]
+> The list of not registered characters is only shown once the user has at least one character registered in Corptools.
+
+## 🔄 Updating
 
 ```shell
-python manage.py migrate ct_dashboard
-python manage.py collectstatic --noinput
+pip install -U aa-corptools-dashboard
 ```
 
-## Highlights<a name="highlights"></a>
+Then restart Alliance Auth. Check the [CHANGELOG](CHANGELOG.md) for breaking changes first.
 
-## Translations<a name="translations"></a>
+## 🌍 Translations
 
 [![Translations](https://weblate.geuthur.de/widget/allianceauth/aa-corptools-dashboard/multi-auto.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-Help us translate this app into your language or improve existing translations. Join our team!"
+Help translate AA Corptools Dashboard into your language on [Weblate](https://weblate.geuthur.de/engage/allianceauth/).
 
-## Contributing<a name="contributing"></a>
+## 🤝 Contributing
 
-You want to improve the project?
-Please ensure you read the [Contribution Guidelines]
+Bug reports and ideas are welcome in the [issues](https://github.com/Geuthur/aa-corptools-dashboard/issues). Before a pull request, please read the [contribution guidelines](CONTRIBUTING.md).
 
-<!-- MD Links -->
+If you like the app, you can support it here:
 
-[contribution guidelines]: https://github.com/Geuthur/aa-beltradar/blob/master/CONTRIBUTING.md "Contribution Guidelines"
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
