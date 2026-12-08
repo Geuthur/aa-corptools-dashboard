@@ -34,6 +34,7 @@ Section Order:
 
 ### Changed
 
+- Requires Alliance Auth 5.5 or newer
 - [CHANGE] `stylelint` 18 and `stylelint-config-standard` 41; the pre-commit hook passes its environment as `--config-basedir` because stylelint 18 no longer resolves `extends` from global `node_modules`
 - [CHANGE] Node 26 (LTS) in the CI workflow and pre-commit; `globals` and the other dev dependencies updated within their major versions (`stylelint` stays on 17, `stylelint-config-standard` on 40)
 - [CHANGE] Dev dependency `eslint` bumped to `^10.15.0`, which brings `minimatch` 11 (fixes the Dependabot alert for `minimatch`)
