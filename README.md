@@ -36,7 +36,7 @@ The widget is a regular Alliance Auth dashboard item. It uses the app name confi
 ## 📦 Installation
 
 > [!IMPORTANT]
-> **Requirements:** Alliance Auth **5.2** or newer, Python 3.12 to 3.14 and [allianceauth-corptools](https://pypi.org/project/allianceauth-corptools/), which is installed automatically as a dependency.
+> **Requirements:** Alliance Auth **5.5** or newer, Python 3.12 to 3.14 and [allianceauth-corptools](https://pypi.org/project/allianceauth-corptools/), which is installed automatically as a dependency.
 
 ### 1. Install the package
 
