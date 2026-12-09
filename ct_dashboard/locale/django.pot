@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Corptools Dashboard\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-corptools-dashboard/\n"
-"POT-Creation-Date: 2026-09-10 12:37+0200\n"
+"POT-Creation-Date: 2026-12-09 13:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,19 +48,19 @@ msgstr ""
 msgid "All characters are registered in %(corptools_app_name)s."
 msgstr ""
 
-#: ct_dashboard/views.py:41
+#: ct_dashboard/views.py:38
 msgid "Character Registration Issue"
 msgstr ""
 
-#: ct_dashboard/views.py:47
+#: ct_dashboard/views.py:44
 #, python-brace-format
 msgid "Character is not registered in {corptools_app_name}."
 msgstr ""
 
-#: ct_dashboard/views.py:54
+#: ct_dashboard/views.py:51
 msgid "Character Update Issue"
 msgstr ""
 
-#: ct_dashboard/views.py:60
+#: ct_dashboard/views.py:57
 msgid "Please re-register this character, as there was an issue with the last update."
 msgstr ""

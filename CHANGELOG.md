@@ -28,39 +28,30 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [0.2.0] - 2026-12-09
+
 ### Fixed
 
-- [FIX] Dashboard status icons no longer call `format_html()` without arguments (deprecated in Django 5.0, `TypeError` since Django 6.0); the tooltip text is passed as a placeholder and escaped
+- Dashboard status icons no longer call `format_html()` without arguments (deprecated in Django 5.0, `TypeError` since Django 6.0); the tooltip text is passed as a placeholder and escaped
+- `make coverage` exits with the status of the test run instead of 0 when tests fail
 
 ### Changed
 
-- Requires Alliance Auth 5.5 or newer
-- [CHANGE] README: new layout with feature table, step-by-step installation and an update guide
-- [CHANGE] `stylelint` 18 and `stylelint-config-standard` 41; the pre-commit hook passes its environment as `--config-basedir` because stylelint 18 no longer resolves `extends` from global `node_modules`
-- [CHANGE] Node 26 (LTS) in the CI workflow and pre-commit; `globals` and the other dev dependencies updated within their major versions (`stylelint` stays on 17, `stylelint-config-standard` on 40)
-- [CHANGE] Dev dependency `eslint` bumped to `^10.15.0`, which brings `minimatch` 11 (fixes the Dependabot alert for `minimatch`)
-- [CHANGE] Add the `AppLogger` (prefix `[Corptools Dashboard]`) and the single shared `logger` to `ct_dashboard/providers.py`, matching the aa-example template. Modules import it with `from ct_dashboard.providers import logger`. The unused module logger in `views.py` is removed.
-- CI: workflows aligned with the aa-example template: `release.yml` now attaches the build to the GitHub release, `autotester.yml` without Python 3.10
-- Dropped Python 3.10 (end of life): `requires-python` is now `>=3.11`, classifier and tox environment removed
-- Tests use the shared `AuthTestCase` (and `NoSocketsTestCase`) from `ct_dashboard/tests/__init__.py`, matching the other AA apps; tests no longer access the network
+- Requires Alliance Auth 5.5 or newer and Python 3.12 or newer (Python 3.10 and 3.11 dropped)
+- README: new layout with feature table, step-by-step installation and an update guide
+- `stylelint` 18 and `stylelint-config-standard` 41; the pre-commit hook passes its environment as `--config-basedir`
+- Node 26 (LTS) in CI and pre-commit; dev dependencies updated, including `eslint` `^10.15.0` (fixes the `minimatch` Dependabot alert)
+- Add the `AppLogger` (prefix `[Corptools Dashboard]`) to `ct_dashboard/providers.py`; modules import `logger` from there and the unused module logger in `views.py` is removed
 - Add the fixed ESI package metadata `__esi_compatibility_date__` and `__operations__` (`GetStatus`) to `ct_dashboard/__init__.py`
-- CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
-- CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
-- Requires Python 3.12 or newer
-- pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
-- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
+- CI aligned with the aa-example template: checks run only on pull requests and pushes to `master`, tests on Python 3.12 to 3.14 and MySQL 9.7, `release.yml` builds the package and attaches it to the GitHub release, the PyPI build test workflow is removed
+- pre-commit and `tox.ini` target Python 3.12
+- Tests use the shared `AuthTestCase` and `NoSocketsTestCase`, `UserMainFactory` and `EveCharacterFactory`, and the helpers from `aa-evesde-factory`; tests no longer access the network
+- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" against Alliance Auth 6 / Django 6
 
 ### Removed
 
-- [REMOVED] Eight empty stub modules in `ct_dashboard/` (`admin`, `app_settings`, `decorators`, `errors`, `forms`, `models`, `tasks`, `urls`); nothing imported them.
-
-- [REMOVED] Own copies of `add_character_to_user`, `add_new_token`, `add_permission_to_user` and the token helpers in `testdata/utils.py` (identical to the ones in `aa-evesde-factory`); `aa-evesde-factory` provides them.
-
-- [REMOVED] `load_allianceauth`, `allianceauth.json`, `create_user_from_evecharacter` and `load_characteraudit` (the fixed-ID loader) in `ct_dashboard/tests/testdata/`; the tests now use `UserMainFactory` (new, in `testdata/factory.py`) and `EveCharacterFactory` from `aa-evesde-factory`.
-
-### Fixed
-
-- Fixed `make coverage` exiting with 0 when tests failed. The reports are still created, and the target now exits with the status of the test run, or with the status of `coverage report` if the tests passed.
+- Eight empty stub modules in `ct_dashboard/` (`admin`, `app_settings`, `decorators`, `errors`, `forms`, `models`, `tasks`, `urls`)
+- Own test helpers duplicated by `aa-evesde-factory` (`add_character_to_user`, token helpers, `load_allianceauth`, `allianceauth.json`, `create_user_from_evecharacter`, `load_characteraudit`)
 
 ## [0.1.0] - 2026-09-10
 
@@ -101,4 +92,5 @@ Section Order:
 [0.0.1]: https://github.com/Geuthur/aa-corptools-dashboard/compare/v0.0.1...v0.0.1 "v0.0.1"
 [0.0.2]: https://github.com/Geuthur/aa-corptools-dashboard/compare/v0.0.1...v0.0.2 "v0.0.2"
 [0.1.0]: https://github.com/Geuthur/aa-corptools-dashboard/compare/v0.0.2...v0.1.0 "v0.1.0"
-[in development]: https://github.com/Geuthur/aa-corptools-dashboard/compare/v0.0.2...HEAD "In Development"
+[0.2.0]: https://github.com/Geuthur/aa-corptools-dashboard/compare/v0.1.0...v0.2.0 "v0.2.0"
+[in development]: https://github.com/Geuthur/aa-corptools-dashboard/compare/v0.2.0...HEAD "In Development"
