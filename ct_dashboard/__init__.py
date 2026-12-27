@@ -1,6 +1,6 @@
 """Initialize the app"""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __title__ = "Corptools Dashboard"
 
 __package_name__ = "aa-corptools-dashboard"
